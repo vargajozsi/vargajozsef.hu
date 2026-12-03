@@ -1,372 +1,421 @@
-/* font-family: 'Barlow', sans-serif; */
-/* font-family: 'Merriweather Sans', sans-serif;  */
+/* vargajozsef.hu – sötét, nyugodt "cyber" megjelenés, szélmező háttérrel */
+
+/* betűtípus a saját tárhelyről (nincs Google-kérés, GDPR-barát) */
+@font-face {
+  font-family: "Merriweather Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("fonts/merriweather-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Merriweather Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("fonts/merriweather-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #0a0f16;
+  --bg2: #111a24;
+  --teal: #64ffda;
+  --ice: #ccd6f6;
+  --pink: #ff0b56;
+  --text: #e6edf7;
+  --muted: #8a99b3;
+  --glass: rgba(14, 22, 32, 0.74);
+  --line: rgba(100, 255, 218, 0.18);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bar-h: 3.5rem;
+}
+
 *,
 *::before,
 *::after {
-  font-size: 100%;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Merriweather Sans", sans-serif;
 }
+
 html {
-  max-width: 1600px;
-  font-size: clamp(12px, calc(0.8rem + 0.3vw), 20px);
-  box-sizing: border-box;
-  font-weight: 400;
-  line-height: 1.7;
-  background-image: linear-gradient(45deg, #181818, #525252);
-  background-blend-mode: overlay;
-  background-repeat: no-repeat;
-  --mainbackground: #252d4a;
-  --menubackground: #181818;
-  --pfont: #ffffff;
-  --mainfont: #dcffe2;
-  --bigfont: #ff0b56;
-  --secfont: #ccd6f6;
-  --border: #64ffda;
-  --csrdheader: #7ddf8d;
+  font-size: clamp(15px, 0.9rem + 0.25vw, 18px);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar-h) + 1rem);
 }
 
 body {
   min-height: 100vh;
-  padding-left: 13rem;
-  background-image: linear-gradient(45deg, #181818, #1d1d1d);
-  background-blend-mode: overlay;
-  background-repeat: no-repeat;
+  font-family: "Merriweather Sans", system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text);
+  /* statikus háttér: ez látszik, amíg a p5 betölt, vagy ha nem tölt be */
+  background: radial-gradient(
+      ellipse at 20% 10%,
+      rgba(100, 255, 218, 0.07),
+      transparent 55%
+    ),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%) fixed;
+  background-color: var(--bg);
 }
-.hamblabel {
-  display: none;
-  background-color: var(--csrdheader);
-  position: fixed;
-  right: 2rem;
-  top: 2rem;
-  width: 2rem;
-  height: 0.25rem;
-  z-index: 5;
-  cursor: pointer;
+
+/* a hidden attribútum mindig nyerjen (pl. a .btn display-szabálya ellen) */
+[hidden] {
+  display: none !important;
 }
-/* the checkbox stays focusable for keyboard users, but is visually hidden */
-.hambcheck {
-  position: fixed;
-  right: 1.5rem;
-  top: 1.25rem;
-  width: 3rem;
-  height: 1.5rem;
-  opacity: 0;
-  pointer-events: none;
-  display: none;
-}
-.hambcheck:focus-visible + .hamblabel {
-  outline: 2px solid var(--border);
-  outline-offset: 0.75rem;
-}
-.hamblabel::before,
-.hamblabel::after {
+
+img {
+  max-width: 100%;
+  height: auto;
   display: block;
-  content: "";
-  position: absolute;
-  background-color: var(--csrdheader);
-  width: 2rem;
-  height: 0.25rem;
 }
-.hamblabel::after {
+
+a {
+  color: var(--teal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--teal);
+  color: var(--bg);
+}
+.skip:focus {
   top: 0.5rem;
 }
-.hamblabel::before {
-  top: -0.5rem;
-}
 
-.main-menu {
-  width: 13rem;
-  background-color: #181818;
-  height: 100vh;
+/* ---------- p5 vászon a tartalom mögött ---------- */
+#szelmezo {
   position: fixed;
-  left: 0;
-  top: 0;
-  right: auto;
-  bottom: 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.szelmezo-kesz #szelmezo {
+  opacity: 1;
+}
+#szelmezo canvas {
+  display: block;
+}
+
+/* ---------- felső sáv ---------- */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: var(--bar-h);
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-around;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  margin: 0;
-  padding: 0;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(10, 15, 22, 0.78);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.toplogo {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.brand {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: #fff;
 }
-
-.logo img {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: var(--mainfont) solid 5px;
-  -webkit-box-shadow: 0px 10px 13px -7px #000000,
-    5px 5px 15px 5px rgba(0, 0, 0, 0.31);
-  box-shadow: 0px 10px 13px -7px #000000, 5px 5px 15px 5px rgba(0, 0, 0, 0.31);
-  transition: width 1s, height 1s;
+.brand-cursor {
+  color: var(--teal);
+  animation: villog 1.2s steps(1) infinite;
 }
-
-.logo img:hover {
-  width: 200px;
-  height: 200px;
-}
-.main-menu span {
-  color: var(--pfont);
-  padding: 1rem;
+@keyframes villog {
+  50% {
+    opacity: 0;
+  }
 }
 
 #menu-nav {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  width: 100%;
+  gap: 1.5rem;
 }
-
 #menu-nav ul {
-  width: 100%;
-  text-align: center;
-}
-.menuelement {
+  display: flex;
+  gap: 1.4rem;
   list-style: none;
-  display: list-item;
-  width: 100%;
-  border-top: 1px solid rgb(114, 114, 114);
-  line-height: 3rem;
 }
-.menuelement:hover a {
-  color: var(--border);
-}
-.menuelement a {
+#menu-nav ul a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--ice);
   text-decoration: none;
-  width: 100%;
-  color: var(--secfont);
+}
+#menu-nav ul a:hover,
+#menu-nav ul a:focus-visible {
+  color: var(--teal);
 }
 
-.social {
+.lang {
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
+  gap: 0.25rem;
 }
-.social img {
-  width: 1.5rem;
-  height: auto;
-  color: var(--border);
-}
-
-/*Main elements*/
-.mainwrap {
-  padding-top: 0rem;
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-}
-/*---------------begin of langue selection section*/
-.wrapper-langue {
-  display: flex;
-  width: 8rem;
-  justify-content: space-around;
-  align-content: space-between;
-  margin: 1rem;
-}
-.wrapper-langue img {
-  width: auto;
-  height: 0.7rem;
+.lang button {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
   cursor: pointer;
 }
+.lang button:hover {
+  color: var(--teal);
+}
+.lang button[aria-pressed="true"] {
+  color: var(--teal);
+  border-color: var(--line);
+}
 
-/*---------------end of langue selection section*/
+/* hamburger: csak mobilon */
+.hambcheck,
+.hamblabel {
+  display: none;
+}
 
-.card {
-  margin: 2rem;
-  height: auto;
-  max-width: 100%;
-  line-height: 1.7rem;
-  word-wrap: break-word;
-  border-radius: 8px;
-  background: var(--mainfont);
+/* ---------- elrendezés ---------- */
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.hero {
+  min-height: 92vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border-top: var(--mainfont) solid 1px;
-  border-left: var(--mainfont) solid 1px;
-  border-radius: 8px;
-  box-shadow: black 3px 3px;
-}
-
-.topsite {
-  overflow: hidden;
-  width: auto;
-  max-height: 10rem;
-}
-.topsite > img {
-  overflow: hidden;
-  width: 100%;
-  height: auto;
-}
-.textcontener {
-  display: flex;
-  flex-direction: column;
-  margin: 2rem;
-}
-
-.card h2 {
-  margin: 1.5rem 0;
-  font-size: clamp(12px, calc(1.5rem + 0.7vw), 30px);
-}
-.card p {
-  margin: 0 0 3rem 0;
-  font-size: clamp(12px, calc(1rem + 0.5vw), 20px);
-}
-
-#MySkills {
-  color: var(--menubackground);
-}
-
-#skillcontainer {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-content: center;
   justify-content: center;
-  min-height: 18rem;
+  gap: 1.2rem;
+  padding-top: var(--bar-h);
 }
-
-.iconcontainer {
-  position: absolute;
-  border: #7ddf8d solid 2px;
-  width: 50%;
-  margin: 2rem;
-  text-align: center;
-  display: block;
-  opacity: 0;
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--teal);
+  letter-spacing: 0.06em;
 }
-
-.iconcontainer:hover {
-  transition: transform 0.1s ease-in-out;
-  transform: scale(99%);
+h1 {
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.4rem + 4vw, 4.2rem);
+  line-height: 1.1;
+  color: #fff;
 }
-
-.iconcontainer p {
-  background-color: var(--csrdheader);
-  padding: 1rem;
+h1 .accent {
+  color: var(--teal);
 }
-.iconcontainer img {
-  margin: 2rem 0;
+.lead {
+  max-width: 38rem;
+  font-size: 1.15rem;
+  color: var(--ice);
 }
-
-#vinkscape img,
-#vgimp img,
-#vjoomla img,
-#vAdobePhotoshop img {
-  width: auto;
-  height: 3rem;
-}
-
-.showIt {
-  animation: skillanimated 5s ease-in;
-}
-
-@keyframes skillanimated {
-  from {
-    opacity: 0.9;
-    top: -100%;
-    background: #a8ffb7;
-  }
-  to {
-    opacity: 1;
-    top: 100%;
-    background: #7ddf8d;
-  }
-}
-/* @keyframes skillanimated {
-  0% {
-    opacity: 0.01;
-    top: -100%;
-    background: white;
-  }
-  25% {
-    opacity: 0.5;
-    top: -25%;
-    background: gray;
-  }
-  50% {
-    opacity: 1;
-    top: 0;
-    background: green;
-  }
-  75% {
-    opacity: 0.5;
-    top: 50%;
-    background: green;
-  }
-  100% {
-    opacity: 0.01;
-    top: 100%;
-    background: gray;
-  }
-} */
-
-.workscontainer {
+.cta {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-around;
-  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
 }
-.workscontainer:first-child a {
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  background: rgba(100, 255, 218, 0.04);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn:hover,
+.btn:focus-visible {
+  background: rgba(100, 255, 218, 0.14);
+}
+.btn.fo {
+  background: var(--teal);
+  color: var(--bg);
+}
+.btn.fo:hover,
+.btn.fo:focus-visible {
+  background: #a8ffe9;
+}
+
+/* ---------- kártyák ---------- */
+.kartya {
+  margin: 0 0 2rem;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.kartya h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+.kartya h2::before {
+  content: "// ";
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--teal);
+}
+.kartya h3 {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+.kartya h3 a {
+  color: var(--teal);
   text-decoration: none;
 }
+.kartya h3 a:hover {
+  text-decoration: underline;
+}
+.kartya p + p {
+  margin-top: 0.8rem;
+}
 
-.workscontainer img {
-  width: 95%;
-  height: auto;
+.racs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.racs.ketto {
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.szolg,
+.munka {
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(10, 15, 22, 0.35);
+  transition: border-color 0.2s ease;
+}
+.szolg:hover,
+.munka:hover {
+  border-color: rgba(100, 255, 218, 0.45);
+}
+.szolg p,
+.munka p {
+  color: var(--ice);
+  font-size: 0.95rem;
+}
+
+.munka .kep {
   display: block;
-  padding: 0.5rem;
-  margin: 1rem;
-  border-radius: 1rem;
-  -webkit-box-shadow: 0px 10px 13px -7px #000000,
-    5px 5px 15px 5px rgba(0, 0, 0, 0);
-  box-shadow: 0px 10px 13px -7px #000000, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+  margin-bottom: 0.9rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
 }
-.workscontainer img:hover {
-  -webkit-box-shadow: 5px 5px 10px 5px #000000;
-  box-shadow: 5px 5px 10px 5px #000000;
+.munka .kep img {
+  transition: transform 0.4s ease;
 }
+.munka .kep:hover img {
+  transform: scale(1.03);
+}
+
+.munka.kiemelt {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.4rem;
+  align-items: center;
+}
+.munka.kiemelt .kep {
+  margin-bottom: 0;
+}
+
+.cimkek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin-top: 0.8rem;
+}
+.cimkek li {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--teal);
+}
+
+.jelzo {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--pink);
+}
+
+.rolam {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.8rem;
+  align-items: start;
+}
+.arckep {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  object-fit: cover;
+}
+.rolam h3 {
+  margin-top: 1.4rem;
+}
+
+/* ---------- kapcsolat ---------- */
 .contactmail {
-  text-align: center;
-  margin-bottom: 2rem;
+  margin: 1.4rem 0;
 }
 .emaillink {
-  font-size: clamp(12px, calc(1rem + 0.5vw), 20px);
+  font-size: 1.15rem;
   font-weight: 600;
-  color: var(--menubackground);
   word-break: break-all;
 }
 .emaillink:hover,
 .emaillink:focus-visible {
-  color: var(--bigfont);
+  color: #fff;
+}
+.social a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
 }
 
-/* e-mail reveal animation */
+/* e-mail felfedés animáció */
 .fadeOut {
   animation: emailButtonOut 0.5s ease-in forwards;
 }
@@ -394,81 +443,129 @@ body {
     filter: none;
   }
 }
+
+footer {
+  padding: 1rem 0 3rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- mobil ---------- */
+@media (max-width: 820px) {
+  .hamblabel {
+    display: block;
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+  }
+  .hamblabel span,
+  .hamblabel span::before,
+  .hamblabel span::after {
+    position: absolute;
+    left: 0.6rem;
+    width: 1.55rem;
+    height: 2px;
+    background: var(--teal);
+    content: "";
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .hamblabel span {
+    top: 50%;
+  }
+  .hamblabel span::before {
+    left: 0;
+    top: -0.45rem;
+  }
+  .hamblabel span::after {
+    left: 0;
+    top: 0.45rem;
+  }
+  /* a checkbox fókuszálható marad billentyűzetről, de nem látszik */
+  .hambcheck {
+    display: block;
+    position: absolute;
+    right: 16px;
+    width: 2.75rem;
+    height: 2.75rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hambcheck:focus-visible + .hamblabel {
+    outline: 2px solid var(--teal);
+  }
+  .hambcheck:checked + .hamblabel span {
+    background: transparent;
+  }
+  .hambcheck:checked + .hamblabel span::before {
+    transform: translateY(0.45rem) rotate(45deg);
+  }
+  .hambcheck:checked + .hamblabel span::after {
+    transform: translateY(-0.45rem) rotate(-45deg);
+  }
+
+  #menu-nav {
+    position: fixed;
+    top: var(--bar-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 16px 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-0.5rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+  }
+  .hambcheck:checked ~ #menu-nav {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #menu-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  #menu-nav ul a {
+    display: block;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .lang {
+    margin-top: 0.9rem;
+  }
+  .lang button {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .munka.kiemelt,
+  .rolam {
+    grid-template-columns: 1fr;
+  }
+  .arckep {
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .brand-cursor,
   .fadeOut,
   .reveal {
     animation: none;
   }
-}
-
-button {
-  background-color: var(--csrdheader);
-  padding: 0.5rem 1.5rem;
-  border: 2px solid var(--menubackground);
-  border-radius: 4px;
-  cursor: pointer;
-}
-button:hover,
-button:focus-visible {
-  background-color: #a8ffb7;
-}
-
-.datum p {
-  display: none;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(9px, calc(0.2rem + 0.5vw), 20px);
-  margin: 0;
-  padding: 0;
-  color: rgb(153, 153, 153);
-}
-
-@media screen and (max-width: 1024px) {
-  .hamblabel {
-    display: block;
-  }
-  .hambcheck {
-    display: block;
-  }
-
-  .main-menu {
-    height: fit-content;
-    width: 100%;
-    position: fixed;
-    align-items: center;
-    margin: 0;
-    padding: 0;
-    transition: transform 0.5s ease-in-out, visibility 0s linear 0.5s;
-    transform: scale(0%);
-    transform-origin: top right;
-    visibility: hidden;
-  }
-  .hambcheck:checked ~ .main-menu {
-    transition: transform 0.5s ease-in-out, visibility 0s;
-    transform: scale(100%);
-    transform-origin: top right;
-    visibility: visible;
-  }
-  body {
-    padding: 0;
-  }
-  .mainwrap {
-    padding-top: 3rem;
-    margin: 0;
-  }
-
-  .wrapper-langue img {
-    width: auto;
-    height: 1rem;
-    margin: 0 0.2rem;
-    border: solid 1px var(--mainfont);
-  }
-  .card {
-    max-width: 100%;
-  }
-  .workscontainer {
-    flex-wrap: wrap;
-  }
-  .iconcontainer {
-    width: 100%;
+  #szelmezo,
+  .munka .kep img {
+    transition: none;
   }
 }

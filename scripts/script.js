@@ -1,60 +1,35 @@
-import { translateToHungarian, translateToGerman } from "./translatModule.js";
+import { collectHungarian, applyLanguage } from "./translatModule.js";
 
-let hungarianLangue = document.getElementById("magyar");
-let englishLangue = document.getElementById("english");
-let germanLangue = document.getElementById("german");
+// ---------- nyelvváltás (a választást a böngésző megjegyzi) ----------
+collectHungarian();
 
-hungarianLangue.addEventListener("click", () => {
-  translateToHungarian();
-});
-englishLangue.addEventListener("click", () => {
-  //page reload:
-  window.location.reload(true);
-});
-germanLangue.addEventListener("click", () => {
-  translateToGerman();
-});
-
-let svhtml = document.getElementById("vhtml");
-let svcss = document.getElementById("vcss");
-let svjavascript = document.getElementById("vjavaScript");
-let svbash = document.getElementById("vbash");
-let svregex = document.getElementById("vregex");
-let svjoomla = document.getElementById("vjoomla");
-let svwordpress = document.getElementById("vwordpress");
-let svAdobePhotoshop = document.getElementById("vAdobePhotoshop");
-let svinkscape = document.getElementById("vinkscape");
-let svgimp = document.getElementById("vgimp");
-
-let showarray = [
-  svhtml,
-  svcss,
-  svjavascript,
-  svbash,
-  svregex,
-  svjoomla,
-  svwordpress,
-  svAdobePhotoshop,
-  svinkscape,
-  svgimp,
-];
-let x = -1;
-
-function displayNextItem() {
-  x = x === showarray.length - 1 ? 0 : x + 1;
-  showarray[x].classList.add("showIt");
-  x === 0
-    ? showarray[showarray.length - 1].classList.remove("showIt")
-    : showarray[x - 1].classList.remove("showIt");
+function readLang() {
+  try {
+    return localStorage.getItem("nyelv");
+  } catch (e) {
+    return null;
+  }
+}
+function saveLang(lang) {
+  try {
+    localStorage.setItem("nyelv", lang);
+  } catch (e) {
+    /* privát mód: nem baj */
+  }
 }
 
-function startTimer() {
-  displayNextItem();
-  setInterval(displayNextItem, 5000);
-}
-startTimer();
+const saved = readLang();
+if (saved === "en" || saved === "de") applyLanguage(saved);
 
-// mobile menu: close after choosing a menu item or pressing Escape
+document.querySelectorAll(".lang button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const lang = button.dataset.lang;
+    applyLanguage(lang);
+    saveLang(lang);
+  });
+});
+
+// ---------- mobilmenü: bezárás menüpontra kattintva vagy Esc-re ----------
 const menuToggle = document.getElementById("hambmenu");
 document.querySelectorAll("#menu-nav a").forEach((link) => {
   link.addEventListener("click", () => {
@@ -68,7 +43,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// e-mail address: stored reversed and in pieces, assembled only on click
+// ---------- e-mail-cím: fordítva, darabokban tárolva, csak kattintásra áll össze ----------
 const emailButton = document.getElementById("showEmail");
 const emailLink = document.getElementById("emailLink");
 const emailParts = ["moc", "liamg", "edoceraelc"];
@@ -79,7 +54,7 @@ emailButton.addEventListener("click", () => {
   const address = user + String.fromCharCode(64) + domain + "." + tld;
   emailLink.href = "mailto:" + address;
   emailLink.textContent = address;
-  // first the button fades out, then the address fades in (see style.css)
+  // előbb a gomb tűnik el, aztán megjelenik a cím (lásd style.css)
   emailButton.disabled = true;
   emailButton.classList.add("fadeOut");
   const showLink = () => {
@@ -94,3 +69,6 @@ emailButton.addEventListener("click", () => {
     emailButton.addEventListener("animationend", showLink, { once: true });
   }
 });
+
+// ---------- aktuális év a láblécben ----------
+document.getElementById("ev").textContent = String(new Date().getFullYear());

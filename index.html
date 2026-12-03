@@ -1,206 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@200;500;700&family=Merriweather+Sans:ital,wght@0,300;1,300;1,600&display=swap"
-      rel="stylesheet"
-    />
-    <title>Varga Jozsef portfolio - Frontend Programmer</title>
+    <title>Varga József – webfejlesztő | gyors, biztonságos weboldalak</title>
     <meta
       name="description"
-      content="Hi, I'm Jozsef Varga, a Frontend Engineer living in Hungary. I have experience in javaScript, Css, Html, Wordpress, Joomla, GitHub, Regex, Gimp, Adobe Photoshop, Inkscape."
-      data-react-helmet="true"
+      content="Varga József webfejlesztő: weboldalak és webes alkalmazások PHP, MySQL és JavaScript alapon. Gyors betöltés, biztonság, mobilbarát kialakítás és keresőoptimalizálás."
     />
+    <link rel="canonical" href="https://vargajozsef.hu/" />
+    <meta name="theme-color" content="#0a0f16" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vargajozsef.hu/" />
+    <meta property="og:title" content="Varga József – webfejlesztő" />
+    <meta
+      property="og:description"
+      content="Gyors, biztonságos, jól megtalálható weboldalak és webes alkalmazások."
+    />
+    <meta property="og:image" content="https://vargajozsef.hu/media/sikloernyosklub.webp" />
+    <link
+      rel="preload"
+      href="fonts/merriweather-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <input
-      type="checkbox"
-      name="hambmenu"
-      id="hambmenu"
-      class="hambcheck"
-      aria-label="Menü"
-      aria-controls="menu-nav"
-    />
-    <label for="hambmenu" class="hamblabel" aria-hidden="true"></label>
-    <div class="main-menu">
-      <div class="toplogo">
-        <div class="logo">
-          <img src="./media/facevj.webp" alt="developerfoto" />
-        </div>
-        <span>Web Deweloper</span>
-      </div>
-      <div id="menu-nav">
+    <a class="skip" href="#fo" data-i18n="skip">Ugrás a tartalomra</a>
+
+    <!-- generatív szélmező háttér (p5.js), a hatter.js tölti be -->
+    <div id="szelmezo"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Varga József – kezdőlap">
+        <span class="brand-mark">vj</span><span class="brand-cursor">_</span>
+      </a>
+
+      <input
+        type="checkbox"
+        id="hambmenu"
+        class="hambcheck"
+        aria-label="Menü"
+        aria-controls="menu-nav"
+      />
+      <label for="hambmenu" class="hamblabel" aria-hidden="true"
+        ><span></span
+      ></label>
+
+      <nav id="menu-nav" aria-label="Fő menü">
         <ul>
-          <li class="menuelement"><a href="#AboutMe" id="about">About</a></li>
-          <li class="menuelement">
-            <a href="#MySkills" id="myskills">My Skills</a>
-          </li>
-          <li class="menuelement"><a href="#Work" id="work">Work</a></li>
-          <li class="menuelement">
-            <a href="#Contact" id="contact">Contact</a>
-          </li>
-          <li class="menuelement social">
-            <div>
-              <a
-                href="https://m.facebook.com/jozsef.varga.9028/"
-                target="_blank"
-                rel="noopener"
-                ><img src="./media/facebook.png" alt="Facebook"
-              /></a>
-            </div>
-          </li>
+          <li><a href="#szolgaltatasok" data-i18n="navServices">Szolgáltatások</a></li>
+          <li><a href="#munkak" data-i18n="navWork">Munkák</a></li>
+          <li><a href="#rolam" data-i18n="navAbout">Rólam</a></li>
+          <li><a href="#kapcsolat" data-i18n="navContact">Kapcsolat</a></li>
         </ul>
-      </div>
-    </div>
-
-    <main class="mainwrap">
-      <div class="wrapper-langue">
-        <img src="./media/unionjack.png" id="english" alt="unionjack" />
-        <img src="./media/hungaryFlag.png" id="magyar" alt="magyar zászló" />
-        <img src="./media/germanFlag.png" id="german" alt="Deutsche Flagge" />
-      </div>
-      <div class="card" id="AboutMe">
-        <div class="topsite" id="AboutMeSite">
-          <img src="./media/aboutme.webp" alt="aboutme" />
+        <div class="lang" role="group" aria-label="Nyelv / Language / Sprache">
+          <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
         </div>
-        <div class="textcontener">
-          <h2 id="debut">About me</h2>
+      </nav>
+    </header>
 
-          <p id="textAbout">
-            Hy, my name is Josef. I am on the way to be a Front End developer. I
-            located in EU. I develop websites with a focus on user interfaces
-            and data visualisations. I do take on full website projects, Joomla
-            and Wordpress projects, webstores. I am a problem solver employee
-            with high attention to details. I am interested in the whole
-            Frontend area. I am paraglider and I have tree children.
-          </p>
-          <div class="datum">
-            <p>2019.08.01.</p>
+    <div class="wrap" id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="kicker" data-i18n="kicker">&gt; webfejlesztés · Magyarország · EU</p>
+        <h1 id="hero-title">
+          Varga József<br />
+          <span class="accent" data-i18n="heroAccent">gyors, biztonságos weboldalak</span>
+        </h1>
+        <p class="lead" data-i18n="heroLead">
+          Weboldalakat és webes alkalmazásokat fejlesztek vállalkozásoknak,
+          kluboknak és egyesületeknek. Gyorsan betöltenek, mobilon is
+          kényelmesek, és jól szerepelnek a Google-ben.
+        </p>
+        <div class="cta">
+          <a class="btn fo" href="#munkak" data-i18n="ctaWork">Munkáim</a>
+          <a class="btn" href="#kapcsolat" data-i18n="ctaContact">Írj nekem</a>
+        </div>
+      </section>
+
+      <main id="fo">
+        <section class="kartya" id="szolgaltatasok" aria-labelledby="szolg-cim">
+          <h2 id="szolg-cim" data-i18n="servicesTitle">Szolgáltatások</h2>
+          <div class="racs">
+            <article class="szolg">
+              <h3 data-i18n="s1Title">Weboldal készítés</h3>
+              <p data-i18n="s1Text">
+                Bemutatkozó, céges vagy közösségi oldal egyedi dizájnnal,
+                mobilra tervezve, a tartalomkezeléstől a domainig.
+              </p>
+            </article>
+            <article class="szolg">
+              <h3 data-i18n="s2Title">Webes alkalmazás</h3>
+              <p data-i18n="s2Text">
+                Egyedi PHP és MySQL fejlesztés: tagsági rendszer, admin felület,
+                adatbázisok, interaktív térképek, külső API-k bekötése.
+              </p>
+            </article>
+            <article class="szolg">
+              <h3 data-i18n="s3Title">Gyorsítás, biztonság, SEO</h3>
+              <p data-i18n="s3Text">
+                Meglévő oldalak átvilágítása és javítása: betöltési idő, HTTPS,
+                Cloudflare, keresőoptimalizálás, Search Console.
+              </p>
+            </article>
+            <article class="szolg">
+              <h3 data-i18n="s4Title">Üzemeltetés, karbantartás</h3>
+              <p data-i18n="s4Text">
+                Frissítések, mentések, tartalomfeltöltés és hibaelhárítás, hogy
+                az oldal évek múlva is ugyanolyan jól működjön.
+              </p>
+            </article>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <div class="card" id="MySkills">
-        <div class="topsite">
-          <img src="./media/skills.webp" alt="skills_photo" />
-        </div>
-        <div class="textcontener">
-          <h2 id="skillsTitle">My Skills</h2>
-          <div id="skillcontainer">
-            <div class="iconcontainer" id="vhtml">
-              <p>Html</p>
-              <img src="./media/html.png " alt="html_icon" />
-            </div>
-            <div class="iconcontainer" id="vcss">
-              <p>Css</p>
-              <img src="./media/css3.png" alt="css_icon" />
-            </div>
-            <div class="iconcontainer" id="vjavaScript">
-              <p>JavaScript</p>
-              <img src="./media/javascript.png" alt="javascript_icon" />
-            </div>
-            <div class="iconcontainer" id="vbash">
-              <p>Bash</p>
-              <img src="./media/bash.png" alt="bash_icon" />
-            </div>
-            <div class="iconcontainer" id="vregex">
-              <p>Regex</p>
-              <img src="./media/regex.png" alt="regex_icon" />
-            </div>
-            <div class="iconcontainer" id="vjoomla">
-              <p>Joomla</p>
-              <img src="./media/joomla.png" alt="joomla_icon" />
-            </div>
-            <div class="iconcontainer" id="vwordpress">
-              <p>Wordpress</p>
-              <img src="./media/wordpress.png" alt="wordpress_icon" />
-            </div>
-            <div class="iconcontainer" id="vAdobePhotoshop">
-              <p>Adobe Photoshop</p>
-              <img src="./media/Photoshop.png" alt="adobephotoshop_icon" />
-            </div>
-            <div class="iconcontainer" id="vinkscape">
-              <p>Inkscape</p>
-              <img src="./media/Inkscape.svg" alt="inkscape_icon" />
-            </div>
-            <div class="iconcontainer" id="vgimp">
-              <p>Gimp</p>
-              <img src="./media/gimp.svg" alt="gimp_icon" />
-            </div>
-          </div>
-          <div></div>
-          <div class="datum">
-            <p>2020.09.04.</p>
-          </div>
-        </div>
-      </div>
+        <section class="kartya" id="munkak" aria-labelledby="munka-cim">
+          <h2 id="munka-cim" data-i18n="workTitle">Munkák</h2>
 
-      <div class="card" id="Work">
-        <div class="topsite">
-          <img src="./media/work.webp" alt="work_photo" />
-        </div>
-        <div class="textcontener">
-          <h2 id="workTitle">Work</h2>
-
-          <div class="workscontainer">
+          <article class="munka kiemelt">
+            <a href="https://sikloernyosklub.hu" target="_blank" rel="noopener" class="kep">
+              <img
+                src="media/sikloernyosklub.webp"
+                width="640"
+                height="365"
+                loading="lazy"
+                alt="A sikloernyosklub.hu nyitóoldala"
+                data-i18n-alt="w1Alt"
+              />
+            </a>
             <div>
-              <a href="https://sikloernyosklub.hu" target="_blank" rel="noopener"
-                ><img
-                  src="./media/sikloernyosklub.webp"
-                  alt="sikloernyosklub_thumbnail"
+              <h3><a href="https://sikloernyosklub.hu" target="_blank" rel="noopener">sikloernyosklub.hu</a></h3>
+              <p data-i18n="w1Text">
+                Magyarország siklóernyős portálja: starthely-adatbázis élő
+                széladatokkal, interaktív térkép, „Hova repüljek” ajánló, klubok
+                és értékelések, tagsági rendszer, tudástár és kvízek, magyarul és
+                németül.
+              </p>
+              <ul class="cimkek">
+                <li>PHP</li><li>MySQL</li><li>JavaScript</li><li>MapLibre</li><li>Cloudflare</li>
+              </ul>
+            </div>
+          </article>
+
+          <div class="racs ketto">
+            <article class="munka">
+              <h3>beautylashes.hu</h3>
+              <p data-i18n="w2Text">Szépségszalon weboldala online bemutatkozással.</p>
+              <span class="jelzo" data-i18n="inProgress">készülőben</span>
+            </article>
+            <article class="munka">
+              <a href="https://mvse.hu" target="_blank" rel="noopener" class="kep">
+                <img
+                  src="media/mvse.webp"
+                  width="640"
+                  height="364"
+                  loading="lazy"
+                  alt="Az mvse.hu nyitóoldala"
+                  data-i18n-alt="w3Alt"
                 />
               </a>
-            </div>
-            <div>
-              <a href="https://mvse.hu" target="_blank" rel="noopener"
-                ><img src="./media/mvse.webp" alt="mvse_thumbnail"
-              /></a>
-            </div>
-            <div>
-              <a href="https://ekszerpont.hu" target="_blank" rel="noopener"
-                ><img src="./media/ekszerpont.webp" alt="ekszerpont_thumbnail"
-              /></a>
-            </div>
+              <h3><a href="https://mvse.hu" target="_blank" rel="noopener">mvse.hu</a></h3>
+              <p data-i18n="w3Text">Egyesületi weboldal.</p>
+            </article>
           </div>
-          <div class="datum">
-            <p>2020.09.04.</p>
+        </section>
+
+        <section class="kartya rolam" id="rolam" aria-labelledby="rolam-cim">
+          <img
+            class="arckep"
+            src="media/facevj.webp"
+            width="300"
+            height="301"
+            loading="lazy"
+            alt="Varga József"
+          />
+          <div>
+            <h2 id="rolam-cim" data-i18n="aboutTitle">Rólam</h2>
+            <p data-i18n="aboutText">
+              József vagyok, webfejlesztő. A frontendtől indultam, ma a teljes
+              projektet végigviszem a tervezéstől az üzemeltetésig. Fontos
+              nekem a tiszta, részletekre figyelő munka, és az, hogy mindig
+              érthető legyen, mi történik az oldalon. Szabadidőmben
+              siklóernyőzöm, és három gyerek édesapja vagyok. A háttérben
+              áramló szél is innen jön.
+            </p>
+            <h3 data-i18n="toolsTitle">Eszközök</h3>
+            <ul class="cimkek">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li>
+              <li>WordPress</li><li>Joomla</li><li>Git</li><li>Bash</li><li>Regex</li>
+              <li>Cloudflare</li><li>MapLibre</li><li>p5.js</li><li>Photoshop</li>
+              <li>GIMP</li><li>Inkscape</li>
+            </ul>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <div class="card" id="Contact">
-        <div class="topsite">
-          <img src="./media/contact.webp" alt="contact_photo" />
-        </div>
-        <div class="textcontener">
-          <h2 id="contactTitle">Contact</h2>
-
-          <p id="contactText">
-            If you have any request or question, feel free to write me an
-            e-mail.
+        <section class="kartya" id="kapcsolat" aria-labelledby="kapcs-cim">
+          <h2 id="kapcs-cim" data-i18n="contactTitle">Kapcsolat</h2>
+          <p data-i18n="contactText">
+            Van egy ötleted, vagy egy oldalad, amit gyorsabbá, biztonságosabbá
+            tennél? Írj egy e-mailt, és hamarosan válaszolok.
           </p>
-          <!-- the address is assembled by script.js only after a click,
-               so it never appears in the page source for spam bots -->
+          <!-- a címet a script.js csak kattintás után rakja össze,
+               így a forráskódban nem látják a spamrobotok -->
           <div class="contactmail">
-            <button type="button" id="showEmail">Show e-mail address</button>
+            <button type="button" class="btn fo" id="showEmail" data-i18n="showEmail">
+              E-mail-cím megjelenítése
+            </button>
             <a id="emailLink" class="emaillink" hidden></a>
           </div>
+          <p class="social">
+            <a href="https://m.facebook.com/jozsef.varga.9028/" target="_blank" rel="noopener">Facebook</a>
+          </p>
+        </section>
+      </main>
 
-          <div class="datum">
-            <p>2020.09.04.</p>
-          </div>
-        </div>
-      </div>
-    </main>
-    <script type="module" src="./scripts/script.js"></script>
+      <footer>
+        <p>© <span id="ev">2026</span> Varga József · <span data-i18n="footer">a háttér élő szélmező, p5.js-szel rajzolva</span></p>
+      </footer>
+    </div>
+
+    <script type="module" src="scripts/script.js"></script>
+    <script src="scripts/hatter.js" defer></script>
   </body>
 </html>
